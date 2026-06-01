@@ -107,6 +107,3 @@ Data de execução | 31/05/2026
 | --------------- | --------- | ---------- |
 | 4               | 4         | 0          |
 
-### Conclusão
-
-Os testes automatizados da interface do Simulador de Porta Lógica foram executados com sucesso utilizando Robot Framework e SeleniumLibrary. Foram validados diferentes comportamentos das portas lógicas disponíveis na aplicação (AND, OR, NOT e XOR), e todos os resultados retornados corresponderam aos valores esperados. Não foram identificadas falhas durante a execução dos cenários, resultando em 100% de aprovação dos testes realizados.
