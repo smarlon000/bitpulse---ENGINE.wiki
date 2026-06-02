@@ -1,137 +1,164 @@
-POST http://localhost:3000/ieee754
+# Implementação de Teste no Postman — Conversor IEEE 754
 
-Configuração padrão da requisição
+## Implementação no Postman
 
-Headers:
+**POST** [http://localhost:3000/ieee754](http://localhost:3000/ieee754)
 
-Key: Content-Type
-Value: application/json
+---
 
-Autenticação: Não aplicável
+## Configuração padrão da requisição
 
-Caso de teste 01 - Sucesso
+**Headers:**
 
-Body (Request):
+**Key:** Content-Type
+**Value:** application/json
 
-{
-  "valor": 1.5
-}
+**Autenticação:** Não aplicável
 
-Testes (Postman - Tests):
+---
 
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
+## Caso de Teste 01 - Sucesso
 
-pm.test("Status deve ser sucesso", function () {
-    var json = pm.response.json();
-    pm.expect(json.status).to.eql("sucesso");
-});
+**Body (Request):**
 
-pm.test("Valor retornado deve ser 1.5", function () {
-    var json = pm.response.json();
-    pm.expect(json.valor).to.eql(1.5);
-});
-Caso de teste 02 - Sucesso
+> {
+> "valor": 1.5
+> }
 
-Body (Request):
+**Testes (Postman - Tests):**
 
-{
-  "valor": -2.75
-}
+> pm.test("Status code deve ser 200", function () {
+> pm.response.to.have.status(200);
+> });
+>
+> pm.test("Status deve ser sucesso", function () {
+> var json = pm.response.json();
+> pm.expect(json.status).to.eql("sucesso");
+> });
+>
+> pm.test("Valor retornado deve ser 1.5", function () {
+> var json = pm.response.json();
+> pm.expect(json.valor).to.eql(1.5);
+> });
 
-Testes (Postman - Tests):
+---
 
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
+## Caso de Teste 02 - Sucesso
 
-pm.test("Sinal deve ser 1 (negativo)", function () {
-    var json = pm.response.json();
-    pm.expect(json.ieee754.sinal).to.eql("1");
-});
+**Body (Request):**
 
-pm.test("Status deve ser sucesso", function () {
-    var json = pm.response.json();
-    pm.expect(json.status).to.eql("sucesso");
-});
-Caso de teste 03 - Sucesso
+> {
+> "valor": -2.75
+> }
 
-Body (Request):
+**Testes (Postman - Tests):**
 
-{
-  "valor": 0
-}
+> pm.test("Status code deve ser 200", function () {
+> pm.response.to.have.status(200);
+> });
+>
+> pm.test("Sinal deve ser 1 (negativo)", function () {
+> var json = pm.response.json();
+> pm.expect(json.ieee754.sinal).to.eql("1");
+> });
+>
+> pm.test("Status deve ser sucesso", function () {
+> var json = pm.response.json();
+> pm.expect(json.status).to.eql("sucesso");
+> });
 
-Testes (Postman - Tests):
+---
 
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
+## Caso de Teste 03 - Sucesso
 
-pm.test("Valor deve ser zero", function () {
-    var json = pm.response.json();
-    pm.expect(json.valor).to.eql(0);
-});
+**Body (Request):**
 
-pm.test("Status deve ser sucesso", function () {
-    var json = pm.response.json();
-    pm.expect(json.status).to.eql("sucesso");
-});
-Caso de teste 04 - Erro
+> {
+> "valor": 0
+> }
 
-Body (Request):
+**Testes (Postman - Tests):**
 
-{}
+> pm.test("Status code deve ser 200", function () {
+> pm.response.to.have.status(200);
+> });
+>
+> pm.test("Valor deve ser zero", function () {
+> var json = pm.response.json();
+> pm.expect(json.valor).to.eql(0);
+> });
+>
+> pm.test("Status deve ser sucesso", function () {
+> var json = pm.response.json();
+> pm.expect(json.status).to.eql("sucesso");
+> });
 
-Testes (Postman - Tests):
+---
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+## Caso de Teste 04 - Erro
 
-pm.test("Mensagem de valor ausente", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.eql("Campo valor é obrigatório");
-});
-Caso de teste 05 - Erro
+**Body (Request):**
 
-Body (Request):
+> {
+> }
 
-{
-  "valor": ""
-}
+**Testes (Postman - Tests):**
 
-Testes (Postman - Tests):
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Mensagem de valor ausente", function () {
+> var json = pm.response.json();
+> pm.expect(json.mensagem).to.eql("Campo valor é obrigatório");
+> });
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+---
 
-pm.test("Código de erro deve ser VALOR_AUSENTE", function () {
-    var json = pm.response.json();
-    pm.expect(json.codigoErro).to.eql("VALOR_AUSENTE");
-});
-Caso de teste 06 - Erro
+## Caso de Teste 05 - Erro
 
-Body (Request):
+**Body (Request):**
 
-{
-  "valor": "25.8"
-}
+> {
+> "valor": ""
+> }
 
-Testes (Postman - Tests):
+**Testes (Postman - Tests):**
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Código de erro deve ser VALOR_AUSENTE", function () {
+> var json = pm.response.json();
+> pm.expect(json.codigoErro).to.eql("VALOR_AUSENTE");
+> });
 
-pm.test("Código de erro deve ser VALOR_INVALIDO", function () {
-    var json = pm.response.json();
-    pm.expect(json.codigoErro).to.eql("VALOR_INVALIDO");
-});
+---
 
-pm.test("Mensagem de valor inválido", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.eql("Valor inválido. Informe um número decimal.");
-});
+## Caso de Teste 06 - Erro
+
+**Body (Request):**
+
+> {
+> "valor": "25.8"
+> }
+
+**Testes (Postman - Tests):**
+
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Código de erro deve ser VALOR_INVALIDO", function () {
+> var json = pm.response.json();
+> pm.expect(json.codigoErro).to.eql("VALOR_INVALIDO");
+> });
+>
+> pm.test("Mensagem de valor inválido", function () {
+> var json = pm.response.json();
+> pm.expect(json.mensagem).to.eql("Valor inválido. Informe um número decimal.");
+> });
+
+---
+
