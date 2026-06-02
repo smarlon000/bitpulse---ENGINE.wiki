@@ -1,207 +1,255 @@
-Endpoint: POST /gate
+Para manter o mesmo padrão das suas wikis anteriores:
 
-Descrição: Endpoint responsável por simular o funcionamento de portas lógicas digitais. O usuário informa qual porta lógica deseja utilizar e os valores das entradas. O sistema processa a operação e retorna o resultado correspondente.
+# Documentação do Endpoint Testado — Porta Lógica
 
-Headers:
-Content-Type: application/json
-Body
-{
-  "gate": "String",
-  "a": INT,
-  "b": INT
-}
-Respostas:
-200 OK — Sucesso (Porta OR com duas entradas desligadas)
+## Endpoint
 
-Requisição
+**POST /gate**
 
-{
-  "gate": "OR",
-  "a": 0,
-  "b": 0
-}
+---
 
-Resposta
+## Descrição
 
-{
-  "status": "sucesso",
-  "gate": "OR",
-  "entradas": {
-    "a": 0,
-    "b": 0
-  },
-  "saida": 0,
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-200 OK — Sucesso (Porta XOR com entradas diferentes)
+Endpoint responsável por simular o funcionamento de portas lógicas digitais. O usuário informa qual porta lógica deseja utilizar e os valores das entradas. O sistema processa a operação e retorna o resultado correspondente.
 
-Requisição
+---
 
-{
-  "gate": "XOR",
-  "a": 1,
-  "b": 0
-}
+## Headers
 
-Resposta
+**Content-Type:** application/json
 
-{
-  "status": "sucesso",
-  "gate": "XOR",
-  "entradas": {
-    "a": 1,
-    "b": 0
-  },
-  "saida": 1,
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-200 OK — Sucesso (Porta NOT invertendo valor 0)
+---
 
-Requisição
+## Body
 
-{
-  "gate": "NOT",
-  "a": 0
-}
+> {
+> "gate": "String",
+> "a": INT,
+> "b": INT
+> }
 
-Resposta
+---
 
-{
-  "status": "sucesso",
-  "gate": "NOT",
-  "entradas": {
-    "a": 0
-  },
-  "saida": 1,
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-200 OK — Sucesso (Porta AND com uma entrada desligada)
+## Respostas
 
-Requisição
+### 200 OK — Sucesso (Porta OR com duas entradas desligadas)
 
-{
-  "gate": "AND",
-  "a": 0,
-  "b": 1
-}
+**Requisição**
 
-Resposta
+> {
+> "gate": "OR",
+> "a": 0,
+> "b": 0
+> }
 
-{
-  "status": "sucesso",
-  "gate": "AND",
-  "entradas": {
-    "a": 0,
-    "b": 1
-  },
-  "saida": 0,
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-400 BAD REQUEST — Porta lógica não suportada
+**Resposta**
 
-Requisição
+> {
+> "status": "sucesso",
+> "gate": "OR",
+> "entradas": {
+> "a": 0,
+> "b": 0
+> },
+> "saida": 0,
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
 
-{
-  "gate": "NOR",
-  "a": 1,
-  "b": 1
-}
+---
 
-Resposta
+### 200 OK — Sucesso (Porta XOR com entradas diferentes)
 
-{
-  "status": "erro",
-  "mensagem": "Porta lógica inválida",
-  "codigoErro": "GATE_INVALIDA",
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-400 BAD REQUEST — Entrada A com valor fora do permitido
+**Requisição**
 
-Requisição
+> {
+> "gate": "XOR",
+> "a": 1,
+> "b": 0
+> }
 
-{
-  "gate": "AND",
-  "a": 3,
-  "b": 1
-}
+**Resposta**
 
-Resposta
+> {
+> "status": "sucesso",
+> "gate": "XOR",
+> "entradas": {
+> "a": 1,
+> "b": 0
+> },
+> "saida": 1,
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
 
-{
-  "status": "erro",
-  "mensagem": "Entrada A inválida. Use 0 ou 1.",
-  "codigoErro": "ENTRADA_A_INVALIDA",
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-400 BAD REQUEST — Entrada B com valor fora do permitido
+---
 
-Requisição
+### 200 OK — Sucesso (Porta NOT invertendo valor 0)
 
-{
-  "gate": "OR",
-  "a": 1,
-  "b": -1
-}
+**Requisição**
 
-Resposta
+> {
+> "gate": "NOT",
+> "a": 0
+> }
 
-{
-  "status": "erro",
-  "mensagem": "Entrada B inválida. Use 0 ou 1.",
-  "codigoErro": "ENTRADA_B_INVALIDA",
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-400 BAD REQUEST — Entrada A enviada como texto
+**Resposta**
 
-Requisição
+> {
+> "status": "sucesso",
+> "gate": "NOT",
+> "entradas": {
+> "a": 0
+> },
+> "saida": 1,
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
 
-{
-  "gate": "XOR",
-  "a": "um",
-  "b": 1
-}
+---
 
-Resposta
+### 200 OK — Sucesso (Porta AND com uma entrada desligada)
 
-{
-  "status": "erro",
-  "mensagem": "Entrada A inválida. Use 0 ou 1.",
-  "codigoErro": "ENTRADA_A_INVALIDA",
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-400 BAD REQUEST — Entrada B enviada como texto
+**Requisição**
 
-Requisição
+> {
+> "gate": "AND",
+> "a": 0,
+> "b": 1
+> }
 
-{
-  "gate": "AND",
-  "a": 1,
-  "b": "zero"
-}
+**Resposta**
 
-Resposta
+> {
+> "status": "sucesso",
+> "gate": "AND",
+> "entradas": {
+> "a": 0,
+> "b": 1
+> },
+> "saida": 0,
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
 
-{
-  "status": "erro",
-  "mensagem": "Entrada B inválida. Use 0 ou 1.",
-  "codigoErro": "ENTRADA_B_INVALIDA",
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
-400 BAD REQUEST — Campo gate vazio
+---
 
-Requisição
+### 400 BAD REQUEST — Porta lógica não suportada
 
-{
-  "gate": "",
-  "a": 1,
-  "b": 1
-}
+**Requisição**
 
-Resposta
+> {
+> "gate": "NOR",
+> "a": 1,
+> "b": 1
+> }
 
-{
-  "status": "erro",
-  "mensagem": "Porta lógica inválida",
-  "codigoErro": "GATE_INVALIDA",
-  "timestamp": "2026-05-31T03:20:36.564Z"
-}
+**Resposta**
+
+> {
+> "status": "erro",
+> "mensagem": "Porta lógica inválida",
+> "codigoErro": "GATE_INVALIDA",
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
+
+---
+
+### 400 BAD REQUEST — Entrada A com valor fora do permitido
+
+**Requisição**
+
+> {
+> "gate": "AND",
+> "a": 3,
+> "b": 1
+> }
+
+**Resposta**
+
+> {
+> "status": "erro",
+> "mensagem": "Entrada A inválida. Use 0 ou 1.",
+> "codigoErro": "ENTRADA_A_INVALIDA",
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
+
+---
+
+### 400 BAD REQUEST — Entrada B com valor fora do permitido
+
+**Requisição**
+
+> {
+> "gate": "OR",
+> "a": 1,
+> "b": -1
+> }
+
+**Resposta**
+
+> {
+> "status": "erro",
+> "mensagem": "Entrada B inválida. Use 0 ou 1.",
+> "codigoErro": "ENTRADA_B_INVALIDA",
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
+
+---
+
+### 400 BAD REQUEST — Entrada A enviada como texto
+
+**Requisição**
+
+> {
+> "gate": "XOR",
+> "a": "um",
+> "b": 1
+> }
+
+**Resposta**
+
+> {
+> "status": "erro",
+> "mensagem": "Entrada A inválida. Use 0 ou 1.",
+> "codigoErro": "ENTRADA_A_INVALIDA",
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
+
+---
+
+### 400 BAD REQUEST — Entrada B enviada como texto
+
+**Requisição**
+
+> {
+> "gate": "AND",
+> "a": 1,
+> "b": "zero"
+> }
+
+**Resposta**
+
+> {
+> "status": "erro",
+> "mensagem": "Entrada B inválida. Use 0 ou 1.",
+> "codigoErro": "ENTRADA_B_INVALIDA",
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
+
+---
+
+### 400 BAD REQUEST — Campo gate vazio
+
+**Requisição**
+
+> {
+> "gate": "",
+> "a": 1,
+> "b": 1
+> }
+
+**Resposta**
+
+> {
+> "status": "erro",
+> "mensagem": "Porta lógica inválida",
+> "codigoErro": "GATE_INVALIDA",
+> "timestamp": "2026-05-31T03:20:36.564Z"
+> }
