@@ -1,186 +1,217 @@
-Implementação no Postman
+# Implementação de Teste no Postman — Porta Lógica
 
-POST http://localhost:3000/gate
+## Implementação no Postman
 
-Configuração padrão da requisição
+**POST** [http://localhost:3000/gate](http://localhost:3000/gate)
 
-Headers:
+---
 
-Key: Content-Type
-Value: application/json
+## Configuração padrão da requisição
 
-Autenticação: Não aplicável
+**Headers:**
 
-Caso de teste 01 - Sucesso
+**Key:** Content-Type
+**Value:** application/json
 
-Body (Request):
+**Autenticação:** Não aplicável
 
-{
-  "gate": "OR",
-  "a": 0,
-  "b": 1
-}
+---
 
-Testes (Postman - Tests):
+## Caso de Teste 01 - Sucesso
 
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
+**Body (Request):**
 
-pm.test("Saída deve ser 1", function () {
-    var json = pm.response.json();
-    pm.expect(json.saida).to.eql(1);
-});
+> {
+> "gate": "OR",
+> "a": 0,
+> "b": 1
+> }
 
-pm.test("Porta deve ser OR", function () {
-    var json = pm.response.json();
-    pm.expect(json.gate).to.eql("OR");
-});
-Caso de teste 02 - Sucesso
+**Testes (Postman - Tests):**
 
-Body (Request):
+> pm.test("Status code deve ser 200", function () {
+> pm.response.to.have.status(200);
+> });
+>
+> pm.test("Saída deve ser 1", function () {
+> var json = pm.response.json();
+> pm.expect(json.saida).to.eql(1);
+> });
+>
+> pm.test("Porta deve ser OR", function () {
+> var json = pm.response.json();
+> pm.expect(json.gate).to.eql("OR");
+> });
 
-{
-  "gate": "NOT",
-  "a": 0
-}
+---
 
-Testes (Postman - Tests):
+## Caso de Teste 02 - Sucesso
 
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
+**Body (Request):**
 
-pm.test("Saída deve ser 1", function () {
-    var json = pm.response.json();
-    pm.expect(json.saida).to.eql(1);
-});
+> {
+> "gate": "NOT",
+> "a": 0
+> }
 
-pm.test("Status deve ser sucesso", function () {
-    var json = pm.response.json();
-    pm.expect(json.status).to.eql("sucesso");
-});
-Caso de teste 03 - Sucesso
+**Testes (Postman - Tests):**
 
-Body (Request):
+> pm.test("Status code deve ser 200", function () {
+> pm.response.to.have.status(200);
+> });
+>
+> pm.test("Saída deve ser 1", function () {
+> var json = pm.response.json();
+> pm.expect(json.saida).to.eql(1);
+> });
+>
+> pm.test("Status deve ser sucesso", function () {
+> var json = pm.response.json();
+> pm.expect(json.status).to.eql("sucesso");
+> });
 
-{
-  "gate": "XOR",
-  "a": 1,
-  "b": 1
-}
+---
 
-Testes (Postman - Tests):
+## Caso de Teste 03 - Sucesso
 
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
+**Body (Request):**
 
-pm.test("Saída deve ser 0", function () {
-    var json = pm.response.json();
-    pm.expect(json.saida).to.eql(0);
-});
+> {
+> "gate": "XOR",
+> "a": 1,
+> "b": 1
+> }
 
-pm.test("Porta deve ser XOR", function () {
-    var json = pm.response.json();
-    pm.expect(json.gate).to.eql("XOR");
-});
-Caso de teste 04 - Erro
+**Testes (Postman - Tests):**
 
-Body (Request):
+> pm.test("Status code deve ser 200", function () {
+> pm.response.to.have.status(200);
+> });
+>
+> pm.test("Saída deve ser 0", function () {
+> var json = pm.response.json();
+> pm.expect(json.saida).to.eql(0);
+> });
+>
+> pm.test("Porta deve ser XOR", function () {
+> var json = pm.response.json();
+> pm.expect(json.gate).to.eql("XOR");
+> });
 
-{
-  "gate": "NOR",
-  "a": 1,
-  "b": 0
-}
+---
 
-Testes (Postman - Tests):
+## Caso de Teste 04 - Erro
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+**Body (Request):**
 
-pm.test("Mensagem de porta inválida", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.eql("Porta lógica inválida");
-});
-Caso de teste 05 - Erro
+> {
+> "gate": "NOR",
+> "a": 1,
+> "b": 0
+> }
 
-Body (Request):
+**Testes (Postman - Tests):**
 
-{
-  "gate": "OR",
-  "a": -1,
-  "b": 1
-}
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Mensagem de porta inválida", function () {
+> var json = pm.response.json();
+> pm.expect(json.mensagem).to.eql("Porta lógica inválida");
+> });
 
-Testes (Postman - Tests):
+---
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+## Caso de Teste 05 - Erro
 
-pm.test("Mensagem de entrada A inválida", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.eql("Entrada A inválida. Use 0 ou 1.");
-});
-Caso de teste 06 - Erro
+**Body (Request):**
 
-Body (Request):
+> {
+> "gate": "OR",
+> "a": -1,
+> "b": 1
+> }
 
-{
-  "gate": "XOR",
-  "a": 1,
-  "b": 3
-}
+**Testes (Postman - Tests):**
 
-Testes (Postman - Tests):
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Mensagem de entrada A inválida", function () {
+> var json = pm.response.json();
+> pm.expect(json.mensagem).to.eql("Entrada A inválida. Use 0 ou 1.");
+> });
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+---
 
-pm.test("Mensagem de entrada B inválida", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.eql("Entrada B inválida. Use 0 ou 1.");
-});
-Caso de teste 07 - Erro
+## Caso de Teste 06 - Erro
 
-Body (Request):
+**Body (Request):**
 
-{
-  "gate": "",
-  "a": 1,
-  "b": 1
-}
+> {
+> "gate": "XOR",
+> "a": 1,
+> "b": 3
+> }
 
-Testes (Postman - Tests):
+**Testes (Postman - Tests):**
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Mensagem de entrada B inválida", function () {
+> var json = pm.response.json();
+> pm.expect(json.mensagem).to.eql("Entrada B inválida. Use 0 ou 1.");
+> });
 
-pm.test("Código de erro deve ser GATE_INVALIDA", function () {
-    var json = pm.response.json();
-    pm.expect(json.codigoErro).to.eql("GATE_INVALIDA");
-});
-Caso de teste 08 - Erro
+---
 
-Body (Request):
+## Caso de Teste 07 - Erro
 
-{
-  "gate": "AND",
-  "a": 1
-}
+**Body (Request):**
 
-Testes (Postman - Tests):
+> {
+> "gate": "",
+> "a": 1,
+> "b": 1
+> }
 
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
+**Testes (Postman - Tests):**
 
-pm.test("Mensagem de entrada B inválida", function () {
-    var json = pm.response.json();
-    pm.expect(json.mensagem).to.eql("Entrada B inválida. Use 0 ou 1.");
-});
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Código de erro deve ser GATE_INVALIDA", function () {
+> var json = pm.response.json();
+> pm.expect(json.codigoErro).to.eql("GATE_INVALIDA");
+> });
+
+---
+
+## Caso de Teste 08 - Erro
+
+**Body (Request):**
+
+> {
+> "gate": "AND",
+> "a": 1
+> }
+
+**Testes (Postman - Tests):**
+
+> pm.test("Status code deve ser 400", function () {
+> pm.response.to.have.status(400);
+> });
+>
+> pm.test("Mensagem de entrada B inválida", function () {
+> var json = pm.response.json();
+> pm.expect(json.mensagem).to.eql("Entrada B inválida. Use 0 ou 1.");
+> });
+
+---
+
+
